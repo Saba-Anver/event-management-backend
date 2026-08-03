@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     # Third-party packages
     'rest_framework',
     'corsheaders',
+    'rest_framework.authtoken',
     
     # Our custom app
     'api',
