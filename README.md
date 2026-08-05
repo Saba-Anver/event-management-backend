@@ -2,12 +2,14 @@
 
 A RESTful backend for the **Mini Event RSVP System** built using **Django** and **Django REST Framework (DRF)**. The backend provides APIs for user registration, authentication, event management, and RSVP processing.
 
+The project follows a layered architecture consisting of Models, Serializers, Views, and URL routing. Django REST Framework serializers handle validation and data serialization, while Django ORM is used for all database operations.
+
 ---
 
 ## Features
 
 - User registration
-- User login
+- UEmail and password authentication
 - Create new events
 - Retrieve all events
 - Submit or update RSVP status
@@ -22,7 +24,7 @@ A RESTful backend for the **Mini Event RSVP System** built using **Django** and 
 - Python
 - Django
 - Django REST Framework
-- Microsoft SQL Server
+- Microsoft SQL Server (SQL Server Express)
 
 ---
 
@@ -37,7 +39,7 @@ backend/
 │   ├── urls.py
 │   └── permissions.py
 │
-├── backend/
+├── config/
 │   ├── settings.py
 │   ├── urls.py
 │   └── ...
@@ -84,7 +86,7 @@ backend/
 - id
 - name
 - email
-- password
+- password_hash
 
 ### Event
 
@@ -109,7 +111,7 @@ backend/
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone <https://github.com/Saba-Anver/event-management-backend>
 ```
 
 ### 2. Navigate to the backend folder
@@ -155,9 +157,9 @@ This project uses **Microsoft SQL Server**.
 database/schema.sql
 ```
 
-3. Update the SQL Server connection settings in `api/config/settings.py`.
+3. Update the SQL Server connection settings in `config/settings.py`.
 
-> **Note:** The database schema is created using the SQL script. Django migrations are not used to create the project tables.
+> **Note:** The database schema is created using the provided SQL Server script. The application's initial Django migration (api.0001_initial) is adopted using --fake-initial so that Django can track the existing schema.
 
 ### 7. Run the development server
 
@@ -182,6 +184,8 @@ http://127.0.0.1:8000/
 - Each user can have only one RSVP per event.
 - Submitting another RSVP updates the existing record instead of creating a duplicate.
 - Event date and time values are exchanged using ISO 8601 format.
+- The application models are tracked using Django migrations.
+- The initial migration was applied using `--fake-initial` because the SQL Server schema already existed.
 
 ---
 
@@ -189,8 +193,6 @@ http://127.0.0.1:8000/
 
 The Flutter frontend for this project is maintained in a separate repository.
 
-Repository:
+The Flutter frontend is available at:
 
-```text
-**https://github.com/Saba-Anver/event_management-frontend**
-```
+https://github.com/Saba-Anver/event_management-frontend

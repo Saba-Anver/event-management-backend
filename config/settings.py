@@ -75,7 +75,7 @@ DATABASES = {
    'default': {
         'ENGINE': 'mssql',
         'NAME': 'EventRSVPDB',              # Your SQL Server database name
-        'HOST': 'WIN-RVAU5B36J9S\\SQLEXPRESS',                # Or your server instance, e.g., 'localhost\\SQLEXPRESS'
+        'HOST': r'WIN-RVAU5B36J9S\SQLEXPRESS',                # Or your server instance, e.g., 'localhost\\SQLEXPRESS'
         'PORT': '',                         # Leave empty for default port (1433)
         'OPTIONS': {
             'driver': 'ODBC Driver 17 for SQL Server',  # Or 'ODBC Driver 18 for SQL Server'

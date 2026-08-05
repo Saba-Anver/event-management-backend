@@ -9,7 +9,6 @@ class Users(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, blank=True, null=True)
 
     class Meta:
-        managed = False
         db_table = 'users'
 
     def __str__(self):
@@ -26,7 +25,6 @@ class Events(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, blank=True, null=True)
 
     class Meta:
-        managed = False
         db_table = 'events'
 
     def __str__(self):
@@ -48,7 +46,6 @@ class Rsvps(models.Model):
     updated_at = models.DateTimeField(auto_now=True, blank=True, null=True)
 
     class Meta:
-        managed = False
         db_table = 'rsvps'
         unique_together = (('event', 'user'),)
 
