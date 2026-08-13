@@ -16,7 +16,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 ALLOWED_HOSTS = ['192.168.18.202'
-, '10.30.68.160']
+, '10.30.68.160', '127.0.0.1']
 
 
 # Application definition
